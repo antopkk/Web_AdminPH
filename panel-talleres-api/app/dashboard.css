@@ -3,10 +3,190 @@
 .kpi b{display:block;font-size:32px;margin:6px 0}
 .grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
-.legend{display:flex;gap:10px;justify-content:center;font-size:12px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;justify-content:center;font-size:13px;flex-wrap:wrap;padding-top:8px}
 .prog{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);font-size:14px}
 .prog .name{flex:1}.prog .ins{color:var(--mu)}
 .dot{width:10px;height:10px;border-radius:50%}
 .bar{width:100px;height:6px;background:#eee;border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%}
+.bar i{display:block;height:100%;transition:width 1s cubic-bezier(0.16, 1, 0.3, 1);animation:growBar 1s cubic-bezier(0.16, 1, 0.3, 1) forwards}
 .prog .pct{width:40px;text-align:right}
+
+/* Animaciones de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes growBar {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes spinDonut {
+  from {
+    opacity: 0;
+    transform: rotate(-135deg);
+    transform-origin: 80px 80px;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-90deg);
+    transform-origin: 80px 80px;
+  }
+}
+
+/* Escalonamiento de tarjetas */
+.animate-card {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.kpi-1 { animation-delay: 0.05s; }
+.kpi-2 { animation-delay: 0.12s; }
+.kpi-3 { animation-delay: 0.19s; }
+.kpi-4 { animation-delay: 0.26s; }
+.chart-card-1 { animation-delay: 0.33s; }
+.chart-card-2 {
+  animation-delay: 0.40s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.summary-card { animation-delay: 0.47s; }
+
+/* Gráficos animados e interactivos */
+.chart-line-smooth {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1.4s ease-out forwards;
+}
+
+.donut-segment {
+  transition: stroke-width 0.25s ease, opacity 0.25s ease;
+  cursor: pointer;
+  animation: spinDonut 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.donut-segment.dimmed {
+  opacity: 0.35;
+}
+
+.donut-segment.active {
+  stroke-width: 27;
+  opacity: 1;
+}
+
+/* Tooltips */
+.chart-container-rel {
+  position: relative;
+  width: 100%;
+}
+
+.donut-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 10;
+  transform: translate(-50%, -100%);
+  margin-top: -10px;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.chart-tooltip b {
+  display: block;
+  color: var(--tx);
+  font-weight: 700;
+}
+
+.chart-tooltip .val-blue {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.chart-tooltip .val-color {
+  font-weight: 600;
+}
+
+/* --- REGLAS RESPONSIVAS DASHBOARD EN MÓVIL --- */
+
+@media (max-width: 600px) {
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    padding: 14px 12px;
+  }
+  .kpi small {
+    font-size: 11.5px;
+  }
+  .kpi b {
+    font-size: 26px;
+    margin: 4px 0;
+  }
+  .donut-container {
+    padding: 8px 0;
+  }
+  .donut-container svg {
+    max-width: 190px !important;
+    margin: 0 auto;
+  }
+  .legend {
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .prog {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .prog .name {
+    flex-basis: calc(100% - 24px);
+  }
+  .prog .ins {
+    font-size: 12px;
+    margin-left: 22px;
+  }
+  .bar {
+    width: 70px;
+    margin-left: auto;
+  }
+  .prog .pct {
+    width: 36px;
+    font-size: 12.5px;
+  }
+}
