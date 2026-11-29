@@ -113,16 +113,6 @@ Verificar tipos de TypeScript sin compilar archivos:
 npx tsc --noEmit
 ```
 
-Generar compilación optimizada para producción:
-```bash
-npm run build
-```
-
-Iniciar el servidor en modo producción (requiere haber ejecutado `npm run build` previamente):
-```bash
-npm start
-```
-
 ---
 
 ## 📁 Estructura del Proyecto
