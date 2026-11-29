@@ -1,8 +1,46 @@
 .days{display:flex;gap:6px;flex-wrap:wrap}
-.days button{border:1px solid #d5dae1;background:#fff;border-radius:16px;padding:6px 12px;cursor:pointer;font:13px inherit}
+.days button{border:1px solid #d5dae1;background:#fff;border-radius:16px;padding:6px 12px;cursor:pointer;font:13px inherit;transition:background .15s ease, color .15s ease, border-color .15s ease}
 .days button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .row2{display:flex;gap:12px}.row2>div{flex:1}
-.t-nombre{font-weight:500}
-.t-prog{font-size:12.5px}
-.t-prof{color:var(--blue)}
-.t-acts{white-space:nowrap}
+.t-nombre{font-weight:600}
+.t-prog{font-size:12.5px;font-weight:500}
+.t-prof{color:var(--blue);font-weight:500}
+.t-acts{white-space:nowrap;display:flex;gap:4px;align-items:center}
+.hint{color:var(--mu);font-size:12px;display:block;margin-top:4px}
+
+/* Botones de acción SVG estilizados */
+.btn-act{
+  background:none;
+  border:0;
+  cursor:pointer;
+  padding:6px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#64748b;
+  transition:background .15s ease, color .15s ease, transform .1s ease;
+}
+.btn-act:hover{
+  background:#f1f5f9;
+  transform:scale(1.05);
+}
+.btn-act.edit:hover{
+  color:var(--blue);
+  background:#e0edfb;
+}
+.btn-act.pause:hover{
+  color:var(--orange);
+  background:#fef3e2;
+}
+.btn-act.play:hover{
+  color:var(--green);
+  background:#eaf7e6;
+}
+.btn-act.del:hover{
+  color:var(--red);
+  background:#feebee;
+}
+
+/* Estado vacío con botón limpiar filtros */
+.empty-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:32px 16px;color:var(--mu)}
