@@ -5,7 +5,6 @@ const path = require("node:path");
 const PORT = Number(process.env.API_PORT || 4000);
 const dataDir = path.join(__dirname, "data");
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(dataDir, file), "utf8"));
-// Datos cargados en memoria: los cambios se pierden al reiniciar el servidor.
 let db = readJson("db.json");
 const config = readJson("config.json");
 const stats = readJson("stats.json");
